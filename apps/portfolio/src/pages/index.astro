@@ -1,0 +1,185 @@
+---
+import Layout from '../layouts/Layout.astro'
+import Header from '../components/Header.astro'
+import Hero from '../components/Hero.astro'
+import Blog from '../components/Blog.astro'
+import Contact from '../components/Contact.astro'
+import Footer from '../components/Footer.astro'
+
+const profile = {
+  name: '0214sh7',
+  tagline: 'Competitive Programmer',
+  description: '競技プログラミングをやっています。今はバックエンドエンジニアとして働いています。',
+}
+
+const skills = {
+  'Languages': ['C++ (10年)', 'Python', 'Go', 'TypeScript'],
+  'Database': ['MySQL', 'MongoDB'],
+  'Tools': ['Git', 'GitHub', 'GitLab', 'AWS', 'LaTeX', 'Markdown'],
+  'AI': ['Cursor', 'Claude Code'],
+}
+
+const timeline = [
+  { year: '2025', items: [
+    { type: 'work', title: '現職 入社', detail: 'バックエンドエンジニア' },
+    { type: 'education', title: '東京科学大学大学院 修了', detail: '理学院数学コース 修士(理学)' },
+  ]},
+  { year: '2024', items: [
+    { type: 'achievement', title: 'ICPC 2024 Asia Yokohama Regional', detail: 'チーム zer0shiki (19位)' },
+    { type: 'activity', title: 'TTPC2024 スタッフ', detail: '' },
+  ]},
+  { year: '2023', items: [
+    { type: 'activity', title: 'TTPC2023 スタッフ', detail: '' },
+    { type: 'education', title: '東京工業大学大学院 入学', detail: '理学院数学コース 博士前期課程' },
+    { type: 'education', title: '東京工業大学 卒業', detail: '理学院数学系' },
+  ]},
+  { year: '2022', items: [
+    { type: 'activity', title: 'TTPC2022 スタッフ', detail: '' },
+    { type: 'achievement', title: 'Google Code Jam Round 3', detail: '382位' },
+    { type: 'achievement', title: 'AtCoder 黄色到達', detail: '' },
+  ]},
+  { year: '2021', items: [
+    { type: 'achievement', title: 'Facebook Hacker Cup Round 2', detail: '2,059位' },
+  ]},
+  { year: '2020', items: [
+    { type: 'activity', title: 'traP アルゴリズム班班長 就任', detail: '~2023年' },
+  ]},
+  { year: '2019', items: [
+    { type: 'achievement', title: 'AtCoder 青色到達', detail: '' },
+    { type: 'education', title: '東京工業大学 入学', detail: '理学院' },
+  ]},
+  { year: '2018', items: [
+    { type: 'achievement', title: '第17回日本情報オリンピック本選 出場', detail: '' },
+  ]},
+  { year: '2017', items: [
+    { type: 'activity', title: 'AtCoder 初参加', detail: '' },
+  ]},
+  { year: '2015', items: [
+    { type: 'activity', title: 'JOI 初参加', detail: '' },
+  ]},
+]
+
+const blogPosts = [
+  // 近日公開予定
+]
+
+const hobbies = [
+  '競技プログラミング',
+  '競馬',
+  'ポケモン',
+  'マイクラ (GregTech New Horizons)',
+  'ボードゲーム',
+  'Duolingo',
+]
+
+const contact = {
+  email: '0214sh7@gmail.com',
+  socials: [
+    { name: 'GitHub', url: 'https://github.com/0214sh7', icon: 'github' },
+    { name: 'X', url: 'https://x.com/0214sh7', icon: 'twitter' },
+    { name: 'AtCoder', url: 'https://atcoder.jp/users/x0214sh7', icon: 'atcoder' },
+  ],
+}
+
+const typeColors: Record<string, string> = {
+  work: 'bg-green-500',
+  education: 'bg-blue-500',
+  achievement: 'bg-yellow-500',
+  activity: 'bg-purple-500',
+}
+
+const typeLabels: Record<string, string> = {
+  work: '職歴',
+  education: '学歴',
+  achievement: '実績',
+  activity: '活動',
+}
+---
+
+<Layout title={`${profile.name} - Portfolio`}>
+  <Header />
+  <main>
+    <Hero
+      name={profile.name}
+      tagline={profile.tagline}
+      description={profile.description}
+    />
+
+    <!-- Timeline Section -->
+    <section id="timeline" class="py-20 px-4 bg-gray-100">
+      <div class="max-w-4xl mx-auto">
+        <h2 class="text-3xl font-bold text-center mb-4">Timeline</h2>
+        <div class="flex justify-center gap-4 mb-12 flex-wrap">
+          {Object.entries(typeLabels).map(([type, label]) => (
+            <div class="flex items-center gap-2">
+              <span class={`w-3 h-3 rounded-full ${typeColors[type]}`}></span>
+              <span class="text-sm text-gray-600">{label}</span>
+            </div>
+          ))}
+        </div>
+        <div class="relative">
+          <div class="absolute left-8 top-0 bottom-0 w-0.5 bg-gray-200"></div>
+          <div class="space-y-8">
+            {timeline.map((yearGroup) => (
+              <div class="relative">
+                <div class="absolute left-0 w-16 text-right pr-4">
+                  <span class="text-lg font-bold text-gray-400">{yearGroup.year}</span>
+                </div>
+                <div class="ml-20 space-y-3">
+                  {yearGroup.items.map((item) => (
+                    <div class="flex items-start gap-3">
+                      <span class={`w-3 h-3 rounded-full ${typeColors[item.type]} mt-1.5 flex-shrink-0`}></span>
+                      <div>
+                        <h3 class="font-medium text-gray-900">{item.title}</h3>
+                        {item.detail && <p class="text-sm text-gray-500">{item.detail}</p>}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-20 px-4">
+      <div class="max-w-4xl mx-auto">
+        <h2 class="text-3xl font-bold text-center mb-12">Skills</h2>
+        <div class="bg-white rounded-2xl shadow-lg p-8">
+          <div class="grid md:grid-cols-4 gap-8">
+            {Object.entries(skills).map(([category, items]) => (
+              <div>
+                <h3 class="font-semibold text-gray-800 mb-3">{category}</h3>
+                <ul class="space-y-1 text-gray-600">
+                  {items.map((item) => (
+                    <li>{item}</li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Hobby Section -->
+    <section id="hobby" class="py-20 px-4 bg-gray-100">
+      <div class="max-w-4xl mx-auto">
+        <h2 class="text-3xl font-bold text-center mb-12">Hobby</h2>
+        <div class="bg-white rounded-2xl shadow-lg p-8">
+          <ul class="flex flex-wrap gap-3 justify-center">
+            {hobbies.map((hobby) => (
+              <li class="px-4 py-2 bg-gray-100 rounded-full text-gray-700">{hobby}</li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <Blog posts={blogPosts} />
+    <Contact email={contact.email} socials={contact.socials} />
+  </main>
+  <Footer />
+</Layout>

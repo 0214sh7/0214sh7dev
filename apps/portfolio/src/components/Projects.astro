@@ -1,0 +1,63 @@
+---
+interface Project {
+  title: string
+  description: string
+  tags: string[]
+  link?: string
+  github?: string
+}
+
+interface Props {
+  projects: Project[]
+}
+
+const { projects } = Astro.props
+---
+
+<section id="projects" class="py-20 px-4">
+  <div class="max-w-6xl mx-auto">
+    <h2 class="text-3xl font-bold text-center mb-12">Projects</h2>
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+      {projects.map((project) => (
+        <article class="bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow">
+          <div class="h-48 bg-gradient-to-br from-blue-400 to-purple-500 flex items-center justify-center">
+            <span class="text-white text-4xl font-bold">{project.title.charAt(0)}</span>
+          </div>
+          <div class="p-6">
+            <h3 class="text-xl font-semibold mb-2">{project.title}</h3>
+            <p class="text-gray-600 mb-4">{project.description}</p>
+            <div class="flex flex-wrap gap-2 mb-4">
+              {project.tags.map((tag) => (
+                <span class="px-3 py-1 bg-gray-100 text-gray-600 text-sm rounded-full">
+                  {tag}
+                </span>
+              ))}
+            </div>
+            <div class="flex gap-3">
+              {project.link && (
+                <a
+                  href={project.link}
+                  class="text-blue-600 hover:text-blue-800 text-sm"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Live Demo →
+                </a>
+              )}
+              {project.github && (
+                <a
+                  href={project.github}
+                  class="text-gray-600 hover:text-gray-800 text-sm"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  GitHub →
+                </a>
+              )}
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

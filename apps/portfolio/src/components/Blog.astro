@@ -1,0 +1,40 @@
+---
+interface BlogPost {
+  title: string
+  excerpt: string
+  date: string
+  slug: string
+}
+
+interface Props {
+  posts: BlogPost[]
+}
+
+const { posts } = Astro.props
+---
+
+<section id="blog" class="py-20 px-4 bg-gray-100">
+  <div class="max-w-4xl mx-auto">
+    <h2 class="text-3xl font-bold text-center mb-12">Blog</h2>
+    {posts.length > 0 ? (
+      <div class="space-y-6">
+        {posts.map((post) => (
+          <article class="bg-white rounded-2xl shadow-lg p-6 hover:shadow-xl transition-shadow">
+            <a href={`/blog/${post.slug}`} class="block">
+              <time class="text-sm text-gray-400">{post.date}</time>
+              <h3 class="text-xl font-semibold mt-1 hover:text-blue-600 transition-colors">
+                {post.title}
+              </h3>
+              <p class="text-gray-600 mt-2">{post.excerpt}</p>
+              <span class="text-blue-600 text-sm mt-3 inline-block">Read more →</span>
+            </a>
+          </article>
+        ))}
+      </div>
+    ) : (
+      <div class="text-center text-gray-500 bg-white rounded-2xl shadow-lg p-12">
+        <p>ブログ記事は近日公開予定です。</p>
+      </div>
+    )}
+  </div>
+</section>

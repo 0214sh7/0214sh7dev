@@ -1,0 +1,46 @@
+---
+interface Skill {
+  name: string
+  level: number
+  category: string
+}
+
+interface Props {
+  skills: Skill[]
+}
+
+const { skills } = Astro.props
+
+const categories = [...new Set(skills.map(s => s.category))]
+---
+
+<section id="skills" class="py-20 px-4 bg-gray-100">
+  <div class="max-w-4xl mx-auto">
+    <h2 class="text-3xl font-bold text-center mb-12">Skills</h2>
+    <div class="grid md:grid-cols-2 gap-8">
+      {categories.map((category) => (
+        <div class="bg-white rounded-2xl shadow-lg p-6">
+          <h3 class="text-xl font-semibold mb-4 text-gray-800">{category}</h3>
+          <div class="space-y-4">
+            {skills
+              .filter(s => s.category === category)
+              .map((skill) => (
+                <div>
+                  <div class="flex justify-between mb-1">
+                    <span class="text-gray-700">{skill.name}</span>
+                    <span class="text-gray-500 text-sm">{skill.level}%</span>
+                  </div>
+                  <div class="w-full bg-gray-200 rounded-full h-2">
+                    <div
+                      class="bg-gradient-to-r from-blue-500 to-purple-500 h-2 rounded-full"
+                      style={`width: ${skill.level}%`}
+                    />
+                  </div>
+                </div>
+              ))}
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
