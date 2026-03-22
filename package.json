@@ -1,0 +1,14 @@
+{
+  "name": "0214sh7dev",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev:portfolio": "npm run dev -w apps/portfolio",
+    "dev:blog": "npm run dev -w apps/blog",
+    "build:portfolio": "npm run build -w apps/portfolio",
+    "build:blog": "npm run build -w apps/blog"
+  }
+}

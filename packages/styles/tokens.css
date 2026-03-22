@@ -1,0 +1,19 @@
+/*
+ * 共通デザイントークン
+ * 全サイトで共有するCSS変数を定義する。
+ * 各アプリの global.css でインポートして使用。
+ *
+ * 使用例:
+ *   color: var(--color-brand);
+ */
+
+@layer base {
+  :root {
+    /* Brand colors */
+    --color-brand: theme(colors.blue.600);
+    --color-brand-dark: theme(colors.blue.700);
+
+    /* Accent */
+    --color-accent: theme(colors.purple.500);
+  }
+}
